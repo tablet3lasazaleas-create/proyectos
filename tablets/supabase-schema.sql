@@ -26,7 +26,9 @@ create policy "Anyone with app link can read tablet log"
 revoke all on public.tablet_assignments from anon, authenticated;
 grant select on public.tablet_assignments to anon, authenticated;
 
-create or replace function public.register_tablet_delivery(p_advisor_id text, p_actor text)
+drop function if exists public.register_tablet_delivery(text,text);
+
+create or replace function public.register_tablet_delivery(p_advisor_id text, p_actor text, p_tablet_number integer)
 returns public.tablet_assignments
 language plpgsql security definer set search_path = public, pg_temp
 as $$
@@ -49,13 +51,14 @@ begin
   if p_advisor_id !~ '^(0|[1-9]|1[0-9])$' then raise exception 'Asesor no válido.'; end if;
   v_idx := p_advisor_id::integer + 1;
   if v_idx < 1 or v_idx > array_length(v_names,1) then raise exception 'Asesor no válido.'; end if;
+  if p_tablet_number not between 1 and 5 then raise exception 'Selecciona una tablet válida del 1 al 5.'; end if;
   if exists(select 1 from public.tablet_assignments where work_date=v_date and advisor_id=p_advisor_id) then
     raise exception 'Este asesor ya tiene un registro de tablet para hoy.';
   end if;
-  select tablet_no into v_tablet from generate_series(1,5) as available(tablet_no)
-    where not exists(select 1 from public.tablet_assignments a where a.tablet_number=available.tablet_no and a.returned_at is null)
-    order by tablet_no limit 1;
-  if v_tablet is null then raise exception 'Las cinco tablets están fuera. Registra una devolución antes de entregar otra.'; end if;
+  if exists(select 1 from public.tablet_assignments where tablet_number=p_tablet_number and returned_at is null) then
+    raise exception 'La tablet % ya está entregada. Selecciona otra disponible.',p_tablet_number;
+  end if;
+  v_tablet := p_tablet_number;
   insert into public.tablet_assignments(advisor_id,advisor_name,tablet_number,work_date,delivered_by)
     values(p_advisor_id,v_names[v_idx],v_tablet,v_date,trim(p_actor)) returning * into v_row;
   return v_row;
@@ -81,7 +84,8 @@ begin
 end;
 $$;
 
-revoke all on function public.register_tablet_delivery(text,text) from public, anon, authenticated;
 revoke all on function public.register_tablet_return(uuid,text) from public, anon, authenticated;
-grant execute on function public.register_tablet_delivery(text,text) to anon, authenticated;
+revoke all on function public.register_tablet_delivery(text,text,integer) from public, anon, authenticated;
+grant execute on function public.register_tablet_delivery(text,text,integer) to anon, authenticated;
 grant execute on function public.register_tablet_return(uuid,text) to anon, authenticated;
+notify pgrst, 'reload schema';
