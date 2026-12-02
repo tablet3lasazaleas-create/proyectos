@@ -1,18 +1,14 @@
-# Asistencia y pagos
+# Control de facturas
 
-Aplicación compartida para registrar asistencia diaria y calcular el pago semanal del sábado.
+Aplicación web responsive para registrar y cuadrar comprobantes. Permite tomar o adjuntar una foto desde el celular, registrar fecha, monto, categoría, proveedor, número, persona responsable y notas, filtrar registros, ver totales y descargar el resultado filtrado como CSV.
 
-## Acceso público
+## Preparar la base compartida
 
-Cualquier persona con el enlace puede abrir la aplicación, consultar los registros de asistencia y pagos, y agregar, editar o eliminar personas. No se necesita iniciar sesión. Los datos se guardan en la misma base de Supabase para todos los dispositivos.
+1. Abre el proyecto Supabase que ya usa Nexo.
+2. Entra a **SQL Editor** y crea una consulta nueva.
+3. Copia y ejecuta [`supabase/setup.sql`](supabase/setup.sql).
+4. Publica la carpeta `facturas/` junto con la actualización de Nexo.
 
-## Base de datos
+La página usa `../control-camiones/supabase-config.js`. Cualquier persona con acceso al enlace puede consultar, agregar, modificar y eliminar registros y ver las imágenes. La foto se reduce en el navegador antes de subirla. La lista se actualiza automáticamente cada 15 segundos.
 
-La configuración usa `attendance_app_state` con políticas RLS que permiten leer y modificar el estado compartido al rol anónimo. Ejecuta `supabase-schema.sql` en el SQL Editor del proyecto Supabase `control-camiones` para instalar o actualizar esos permisos.
-
-## Uso
-
-- **Asistencia:** marca quién asistió cada día. Junto a la asistencia, activa la casilla **Tiempo extra** cuando corresponda. No se registran horas de entrada ni de salida.
-- **Tiempo extra:** cada casilla marcada suma Q25 fijos a la persona por ese día asistido. La casilla solo se puede marcar cuando la asistencia está registrada.
-- **Nómina semanal:** suma los días asistidos de lunes a sábado, cuenta los días con tiempo extra y añade Q25 por cada uno. El pago extra y el total aparecen por persona y para todo el personal.
-- **Configuración:** agrega, edita, desactiva o elimina personas; el sueldo diario sugerido es Q125 y puede editarse por persona.
+Las facturas no se publican por OCR ni se extraen automáticamente: se fotografía el comprobante y los campos se llenan manualmente para evitar errores de lectura.
