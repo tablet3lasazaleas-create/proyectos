@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -41,7 +42,7 @@ const attendanceProject={id:'asistencia-app',name:'Asistencia y pagos',owner:'Ap
 if(!projects.some(p=>p.id===attendanceProject.id))projects.splice(Math.max(0,projects.findIndex(p=>p.id===truckProject.id)+1),0,attendanceProject);
 const tabletsProject={id:'entrega-tablets-app',name:'Entrega de tablets',owner:'Aplicación web',description:'Asignación de cinco tablets a los asesores según orden de llegada y control de quién registra cada entrega y devolución.',status:'En progreso',due:'',tasks:[],externalUrl:'https://tablet3lasazaleas-create.github.io/proyectos/tablets/'};
 if(!projects.some(p=>p.id===tabletsProject.id))projects.splice(Math.max(0,projects.findIndex(p=>p.id===attendanceProject.id)+1),0,tabletsProject);
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(saved)?saved.filter(p=>p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string').map(p=>({...p,tasks:Array.isArray(p.tasks)?p.tasks:[]})):[]}catch{return []}}
+const invoicesProject={id:'control-facturas-app',name:'Control de facturas',owner:'Aplicación web',description:'Registro y consulta compartida de facturas, con escaneo desde el celular, monto, categoría, responsable, filtros y exportación.',status:'En progreso',due:'',tasks:[],externalUrl:'https://tablet3lasazaleas-create.github.io/proyectos/facturas/'};if(!projects.some(p=>p.id===invoicesProject.id))projects.splice(Math.max(0,projects.findIndex(p=>p.id===tabletsProject.id)+1),0,invoicesProject);function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(saved)?saved.filter(p=>p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string').map(p=>({...p,tasks:Array.isArray(p.tasks)?p.tasks:[]})):[]}catch{return []}}
 function save(){localStorage.setItem(KEY,JSON.stringify(projects));render()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function doneCount(p){return p.tasks.filter(t=>t.done).length}
