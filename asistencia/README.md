@@ -12,6 +12,7 @@ La configuración usa `attendance_app_state` con políticas RLS que permiten lee
 
 ## Uso
 
-- **Asistencia:** marca quién asistió cada día.
-- **Nómina semanal:** suma la tarifa diaria de cada persona por sus asistencias de lunes a sábado.
-- **Configuración:** agrega, edita, desactiva o elimina personas y ajusta el pago diario. La tarifa inicial sugerida por la aplicación es Q125, editable por persona.
+- **Asistencia:** marca quién asistió cada día. Junto a la asistencia, activa la casilla **Tiempo extra** cuando corresponda. No se registran horas de entrada ni de salida.
+- **Tiempo extra:** cada casilla marcada suma Q25 fijos a la persona por ese día asistido. La casilla solo se puede marcar cuando la asistencia está registrada.
+- **Nómina semanal:** suma los días asistidos de lunes a sábado, cuenta los días con tiempo extra y añade Q25 por cada uno. El pago extra y el total aparecen por persona y para todo el personal.
+- **Configuración:** agrega, edita, desactiva o elimina personas; el sueldo diario sugerido es Q125 y puede editarse por persona.
