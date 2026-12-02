@@ -1,14 +1,18 @@
-# Biblioteca de proyectos
+# Asistencia y pagos
 
-Catálogo público de las aplicaciones web que vamos creando.
+Aplicación compartida para registrar asistencia diaria y calcular el pago semanal del sábado.
 
-## Aplicaciones
+## Acceso público
 
-- [Nexo — gestor de proyectos](https://tablet3lasazaleas-create.github.io/proyectos/nexo/index.html): organiza proyectos y tareas.
-- [Control de camiones](https://tablet3lasazaleas-create.github.io/proyectos/control-camiones/): distribuidores, camiones por placa, ingresos, egresos y conteo de camionadas.
-- [Asistencia y pagos](https://tablet3lasazaleas-create.github.io/proyectos/asistencia/): control diario de entradas y salidas, horas extra y nómina semanal.
-- [Entrega de tablets](https://tablet3lasazaleas-create.github.io/proyectos/tablets/): asignación diaria de tablets a asesores y registro de entregas y devoluciones.
+Cualquier persona con el enlace puede abrir la aplicación, consultar los registros de asistencia y pagos, y agregar, editar o eliminar personas. No se necesita iniciar sesión. Los datos se guardan en la misma base de Supabase para todos los dispositivos.
 
-## Datos
+## Base de datos
 
-Control de camiones comparte sus registros entre dispositivos mediante Supabase y permite el acceso solo a cuentas autorizadas. Consulta la [guía de Control de camiones](control-camiones/README.md) para configurar cuentas y migrar datos locales. Asistencia y pagos también comparte sus registros por Supabase y usa una lista independiente de cuentas autorizadas para proteger la nómina; consulta su [guía de instalación](asistencia/README.md). Entrega de tablets permite acceso anónimo a los movimientos para que varias personas compartan el enlace; antes de usarla, ejecuta [el esquema de Tablets](tablets/supabase-schema.sql) siguiendo la [guía](tablets/README.md). El código de este repositorio es público. Los próximos proyectos se guardarán en carpetas propias y se añadirán a esta lista y al [catálogo web](https://tablet3lasazaleas-create.github.io/proyectos/).
+La configuración usa `attendance_app_state` con políticas RLS que permiten leer y modificar el estado compartido al rol anónimo. Ejecuta `supabase-schema.sql` en el SQL Editor del proyecto Supabase `control-camiones` para instalar o actualizar esos permisos.
+
+## Uso
+
+- **Asistencia:** marca quién asistió cada día. Junto a la asistencia, activa la casilla **Tiempo extra** cuando corresponda. No se registran horas de entrada ni de salida.
+- **Tiempo extra:** cada casilla marcada suma Q25 fijos a la persona por ese día asistido. La casilla solo se puede marcar cuando la asistencia está registrada.
+- **Nómina semanal:** suma los días asistidos de lunes a sábado, cuenta los días con tiempo extra y añade Q25 por cada uno. El pago extra y el total aparecen por persona y para todo el personal.
+- **Configuración:** agrega, edita, desactiva o elimina personas; el sueldo diario sugerido es Q125 y puede editarse por persona.
