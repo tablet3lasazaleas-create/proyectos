@@ -46,6 +46,8 @@ const invoicesProject={id:'control-facturas-app',name:'Control de facturas',owne
 const savedInvoicesIndex=projects.findIndex(p=>p.id===invoicesProject.id);
 if(savedInvoicesIndex>=0){projects[savedInvoicesIndex]={...projects[savedInvoicesIndex],externalUrl:invoicesProject.externalUrl};}
 else projects.splice(Math.max(0,projects.findIndex(p=>p.id===tabletsProject.id)+1),0,invoicesProject);
+for(const officialProject of [truckProject,attendanceProject,tabletsProject,invoicesProject]){const savedProject=projects.find(p=>p.id===officialProject.id);if(savedProject)savedProject.externalUrl=officialProject.externalUrl;}
+localStorage.setItem(KEY,JSON.stringify(projects));
 function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(saved)?saved.filter(p=>p&&typeof p==='object'&&typeof p.id==='string'&&typeof p.name==='string').map(p=>({...p,tasks:Array.isArray(p.tasks)?p.tasks:[]})):[]}catch{return []}}
 function save(){localStorage.setItem(KEY,JSON.stringify(projects));render()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
